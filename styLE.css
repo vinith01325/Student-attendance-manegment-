@@ -1,0 +1,283 @@
+/*********************************
+  GLOBAL THEME
+**********************************/
+:root {
+  --primary: #2563eb;
+  --secondary: #1e293b;
+  --bg: #f4f6f9;
+  --card: #ffffff;
+  --text: #0f172a;
+  --muted: #64748b;
+  --success-bg: #dcfce7;
+  --success-text: #166534;
+  --danger-bg: #fee2e2;
+  --danger-text: #991b1b;
+}
+
+* {
+  box-sizing: border-box;
+  font-family: "Segoe UI", Arial, sans-serif;
+}
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+}
+
+/*********************************
+  LAYOUT
+**********************************/
+.layout {
+  display: flex;
+  min-height: 100vh;
+}
+
+/*********************************
+  SIDEBAR
+**********************************/
+.sidebar {
+  width: 230px;
+  background: linear-gradient(180deg, #1e293b, #020617);
+  color: white;
+  padding: 18px;
+}
+
+.sidebar h2 {
+  margin: 0 0 20px;
+  font-size: 20px;
+  text-align: center;
+}
+
+.sidebar button {
+  display: block;
+  width: 100%;
+  background: transparent;
+  color: white;
+  border: none;
+  padding: 10px 12px;
+  margin-bottom: 6px;
+  text-align: left;
+  border-radius: 6px;
+  cursor: pointer;
+  transition: 0.2s;
+}
+
+.sidebar button:hover {
+  background: rgba(255, 255, 255, 0.12);
+}
+
+/*********************************
+  MAIN CONTENT
+**********************************/
+.content {
+  flex: 1;
+  padding: 25px;
+  overflow-y: auto;
+}
+
+/*********************************
+  TOP BAR
+**********************************/
+.topbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background: var(--card);
+  padding: 12px 20px;
+  border-radius: 8px;
+  margin-bottom: 20px;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.05);
+}
+
+.topbar h2 {
+  margin: 0;
+}
+
+/*********************************
+  BUTTONS
+**********************************/
+button {
+  cursor: pointer;
+  border: none;
+  border-radius: 6px;
+  font-size: 13px;
+}
+
+.update-btn {
+  background: var(--primary);
+  color: white;
+  padding: 6px 12px;
+  margin-right: 6px;
+}
+
+.update-btn:hover {
+  background: #1d4ed8;
+}
+
+.topbar button:last-child {
+  background: #e11d48;
+  color: white;
+  padding: 6px 12px;
+}
+
+.topbar button:last-child:hover {
+  background: #be123c;
+}
+
+/*********************************
+  TABS / CARDS
+**********************************/
+.tab {
+  background: var(--card);
+  padding: 20px;
+  border-radius: 8px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
+  margin-bottom: 20px;
+}
+
+/*********************************
+  TABLES
+**********************************/
+table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-top: 12px;
+  background: var(--card);
+  border-radius: 8px;
+  overflow: hidden;
+}
+
+th,
+td {
+  padding: 8px;
+  font-size: 13px;
+  text-align: center;
+  border-bottom: 1px solid #e5e7eb;
+}
+
+th {
+  background: #f1f5f9;
+  font-weight: 600;
+}
+
+tr:last-child td {
+  border-bottom: none;
+}
+
+/*********************************
+  ATTENDANCE COLORS
+**********************************/
+/* Attendance select colors */
+select.present {
+  background-color: #dcfce7 !important;
+  color: #166534;
+}
+
+select.absent {
+  background-color: #fee2e2 !important;
+  color: #991b1b;
+}
+
+/*********************************
+  INPUTS & SELECTS
+**********************************/
+input,
+select {
+  padding: 5px 6px;
+  font-size: 13px;
+  border-radius: 4px;
+  border: 1px solid #cbd5f5;
+}
+
+/*********************************
+  ASSIGNMENTS
+**********************************/
+#taskList {
+  margin-top: 10px;
+  padding-left: 20px;
+}
+
+#taskList li {
+  margin-bottom: 6px;
+  color: var(--text);
+}
+
+/*********************************
+  LOGIN PAGE
+**********************************/
+.login-body {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 100vh;
+  background: #f1f5f9;
+}
+
+.login-box {
+  background: white;
+  padding: 25px;
+  width: 320px;
+  border-radius: 8px;
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+}
+
+.login-box h2 {
+  text-align: center;
+  margin-bottom: 15px;
+}
+
+.login-box input,
+.login-box select,
+.login-box button {
+  width: 100%;
+  margin: 10px 0;
+  padding: 8px;
+}
+
+/*********************************
+  MOBILE RESPONSIVE
+**********************************/
+@media (max-width: 768px) {
+  .layout {
+    flex-direction: column;
+  }
+
+  .sidebar {
+    width: 100%;
+    display: flex;
+    overflow-x: auto;
+  }
+
+  .sidebar button {
+    white-space: nowrap;
+    margin-right: 6px;
+  }
+
+  .content {
+    padding: 15px;
+  }
+
+  .topbar {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 10px;
+  }
+}
+
+/* ===== FIX ATTENDANCE TABLE ===== */
+
+#attendanceTable {
+  display: block;
+  overflow-x: auto; /* 👈 allows all days */
+  white-space: nowrap;
+}
+
+#attendanceTable table {
+  min-width: max-content;
+}
+
+#attendanceTable th,
+#attendanceTable td {
+  min-width: 42px; /* 👈 ensures all days visible */
+}

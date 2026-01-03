@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <title>School ERP</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="stylesheet" href="style.css" />
+  </head>
+
+  <body onload="init()">
+    <div class="layout">
+      <!-- SIDEBAR -->
+      <div class="sidebar">
+        <h2>School ERP</h2>
+        <button onclick="openTab('home')">Home</button>
+        <button onclick="openTab('attendance')" data-teacher>Attendance</button>
+        <button onclick="openTab('marks')" data-teacher>Marks</button>
+        <button onclick="openTab('assignments')">Assignments</button>
+        <button onclick="openTab('report')" data-student>Report</button>
+      </div>
+
+      <!-- CONTENT -->
+      <div class="content">
+        <div class="topbar">
+          <h2 id="welcome"></h2>
+          <div>
+            <button class="update-btn" data-teacher onclick="saveAll()">
+              Update
+            </button>
+            <button onclick="logout()">Logout</button>
+          </div>
+        </div>
+
+        <!-- HOME -->
+        <div id="home" class="tab">
+          <h3>School Overview</h3>
+          <table>
+            <thead>
+              <tr>
+                <th>Class</th>
+                <th>Total</th>
+                <th>Present</th>
+                <th>Absent</th>
+              </tr>
+            </thead>
+            <tbody id="homeTable"></tbody>
+          </table>
+        </div>
+
+        <!-- ATTENDANCE -->
+        <div id="attendance" class="tab">
+          <h3>Attendance</h3>
+
+          <div data-teacher>
+            <label>Class:</label>
+            <select id="classSelect" onchange="renderAttendance()"></select>
+
+            <label>Month:</label>
+            <select id="monthSelect" onchange="renderAttendance()"></select>
+          </div>
+
+          <table id="attendanceTable"></table>
+        </div>
+
+        <!-- MARKS -->
+        <div id="marks" class="tab">
+          <h3>Marks</h3>
+
+          <div data-teacher class="controls">
+            <label>Class:</label>
+            <select id="marksClassSelect" onchange="renderMarks()"></select>
+
+            <label>Exam:</label>
+            <select id="examSelect" onchange="renderMarks()">
+              <option value="Unit 1">Unit 1</option>
+              <option value="Unit 2">Unit 2</option>
+              <option value="Sem 1">Sem 1</option>
+              <option value="Unit 3">Unit 3</option>
+              <option value="Unit 4">Unit 4</option>
+              <option value="Final">Final</option>
+            </select>
+          </div>
+
+          <table id="marksTable"></table>
+        </div>
+
+        <!-- ASSIGNMENTS -->
+        <div id="assignments" class="tab">
+          <h3>Assignments</h3>
+
+          <!-- Teacher controls -->
+          <div data-teacher>
+            <label>Class:</label>
+            <select id="assignmentClass" onchange="loadAssignments()"></select>
+
+            <input id="taskInput" placeholder="Enter assignment" />
+            <button class="update-btn" onclick="addTask()">Add</button>
+          </div>
+
+          <!-- Task list -->
+          <ul id="taskList"></ul>
+        </div>
+
+        <!-- REPORT -->
+        <div id="report" class="tab" data-student>
+          <h3>My Report</h3>
+          <p><b>Attendance:</b> <span id="attPercent">0%</span></p>
+
+          <table>
+            <tr>
+              <th>Subject</th>
+              <th>Marks</th>
+            </tr>
+            <tr>
+              <td>Maths</td>
+              <td id="m_maths"></td>
+            </tr>
+            <tr>
+              <td>Science</td>
+              <td id="m_science"></td>
+            </tr>
+            <tr>
+              <td>Social</td>
+              <td id="m_social"></td>
+            </tr>
+            <tr>
+              <td>English</td>
+              <td id="m_english"></td>
+            </tr>
+            <tr>
+              <td>Kannada</td>
+              <td id="m_kannada"></td>
+            </tr>
+            <tr>
+              <th>Total</th>
+              <th id="m_total"></th>
+            </tr>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <script src="app.js"></script>
+  </body>
+</html>
